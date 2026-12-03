@@ -13,6 +13,7 @@
     flutuante: 'Botão flutuante do WhatsApp', instagram: 'Link da bio do Instagram', 'default': 'Rodapé e demais botões'
   };
   var FEATURES = {
+    intro: ['Abertura com o logo', 'Tela azul com o logo no centro, que desliza até o menu na primeira visita.'],
     balloons: ['Balões na prévia do sistema', '"Laudo liberado" e "Alergia não perguntada" sobre a tela do topo.'],
     background: ['Fundo animado (sinapses)', 'Os pontos e linhas que se movem no azul do topo e do contato.'],
     presence: ['Aviso de horário', '"Atendente online" ou "Deixe sua mensagem" conforme o horário.'],

@@ -47,6 +47,6 @@
   <a class="fab__btn" href="<?= cta('flutuante') ?>" data-cta="flutuante" aria-label="Falar com um atendente no WhatsApp"><?= icon('whatsapp', 28) ?></a>
 </div>
 
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>

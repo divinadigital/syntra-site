@@ -15,6 +15,13 @@
   }
   if (t) d.setAttribute('data-theme', t);
 
+  // abertura com o logo: uma vez por sessão, só no topo da página e sem "reduzir movimento"
+  var F = C.features || {};
+  var seen = false;
+  try { seen = sessionStorage.getItem('syntra-intro') === '1'; } catch (e) {}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (F.intro !== false && !seen && !reduce && !location.hash && document.getElementById) d.classList.add('is-intro');
+
   // rede de segurança: se o main.js não carregar, o conteúdo aparece mesmo assim
-  setTimeout(function () { if (!window.__syntraReady) d.classList.remove('js'); }, 3500);
+  setTimeout(function () { if (!window.__syntraReady) { d.classList.remove('js'); d.classList.remove('is-intro'); } }, 3500);
 })();

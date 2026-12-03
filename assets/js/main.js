@@ -53,9 +53,65 @@
       io.unobserve(en.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  $$('[data-reveal], [data-split], [data-onboarding], .kpis').forEach(el => io.observe(el));
+  const root = document.documentElement;
+  const introOn = root.classList.contains('is-intro');
+  // com a abertura, o topo só entra quando o logo chega ao lugar
+  $$('[data-reveal], [data-split], [data-onboarding], .kpis').forEach(el => { if (!(introOn && el.closest('.hero'))) io.observe(el); });
+  const revealHero = () => $$('.hero [data-reveal], .hero [data-split], .hero .kpis').forEach(el => { el.classList.add('in'); el.dispatchEvent(new CustomEvent('reveal')); });
   // conteúdo acima da dobra entra imediatamente, sem esperar o observer
-  requestAnimationFrame(() => $$('.hero [data-reveal], .hero [data-split]').forEach(el => el.classList.add('in')));
+  if (!introOn) requestAnimationFrame(revealHero);
+
+  /* ---------- Abertura: logo no centro, azul que se recolhe até o menu ---------- */
+  if (introOn) {
+    const veil = $('#intro'), logo = $('#introLogo');
+    const target = $('.nav .logo .logo-mark'), mark = logo && $('.intro__mark', logo);
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      root.classList.remove('is-intro', 'is-intro-out', 'is-intro-on');
+      veil && veil.remove(); logo && logo.remove();
+      try { sessionStorage.setItem('syntra-intro', '1'); } catch (e) {}
+      revealHero();
+    };
+    const leave = () => {
+      if (!veil || !logo || !target || !mark || scrollY > 80) { finish(); return; }
+      root.classList.add('is-intro-out');
+      const t = target.getBoundingClientRect(), l = logo.getBoundingClientRect(), m = mark.getBoundingClientRect();
+      const k = t.width / m.width;
+      // o logo encolhe a partir do canto do ícone até encaixar no ícone do menu
+      logo.style.transformOrigin = `${m.left - l.left}px ${m.top - l.top}px`;
+      const dx = t.left - m.left, dy = t.top - m.top;
+      const ease = 'cubic-bezier(.76,0,.24,1)';
+      const fly = logo.animate([
+        { transform: 'translate(-50%, -50%)', offset: 0 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${k})` }
+      ], { duration: 1150, easing: ease, fill: 'forwards' });
+      // o azul se recolhe num círculo até o logo do menu e esmaece
+      const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
+      const r = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
+      veil.animate([
+        { clipPath: `circle(${r}px at ${cx}px ${cy}px)`, opacity: 1 },
+        { clipPath: `circle(${r * .35}px at ${cx}px ${cy}px)`, opacity: .9, offset: .6 },
+        { clipPath: `circle(0px at ${cx}px ${cy}px)`, opacity: 0 }
+      ], { duration: 1150, easing: ease, fill: 'forwards' });
+      fly.finished.then(finish, finish);
+    };
+    // só conta o tempo depois que a página está de fato pintada (fontes carregadas ou 1,2 s no máximo)
+    let timer = 0;
+    const start = () => {
+      window.__introStart = performance.now();
+      logo && logo.classList.add('is-on'); root.classList.add('is-intro-on');
+      timer = setTimeout(leave, 1500);   // entra, respira um instante e sai
+      setTimeout(finish, 4200);          // nunca prende a página
+    };
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([fontsReady, new Promise(r => setTimeout(r, 1200))])
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(start)));
+    // clique ou tecla pula a espera
+    const skip = () => { clearTimeout(timer); leave(); };
+    veil && veil.addEventListener('pointerdown', skip, { once: true });
+    addEventListener('keydown', skip, { once: true });
+  }
 
   /* ---------- Contadores (count up) ---------- */
   const countUp = el => {
