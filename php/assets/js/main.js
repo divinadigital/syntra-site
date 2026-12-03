@@ -350,25 +350,76 @@
   }
 
   if (navLinks && pill) {
-    const links = $$('a', navLinks);
+    // itens do topo (um por tópico); cada um "acende" nas seções que agrupa (data-spy)
+    const links = $$(':scope > li > a', navLinks);
     const movePill = a => {
       if (!a) { pill.style.opacity = 0; return; }
-      pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`;
+      // posição medida em relação à lista (os itens com submenu têm o próprio contexto de posição)
+      const r = a.getBoundingClientRect(), base = navLinks.getBoundingClientRect();
+      pill.style.opacity = 1; pill.style.width = r.width + 'px'; pill.style.transform = `translateX(${r.left - base.left}px)`;
     };
-    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    const sio = new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting) return;
-      links.forEach(a => {
-        const on = a.getAttribute('href') === '#' + en.target.id;
-        a.classList.toggle('is-active', on);
-        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    const owner = {};
+    links.forEach(a => (a.dataset.spy || '').split(' ').filter(Boolean).forEach(id => { owner[id] = a; }));
+    const setActive = a => {
+      links.forEach(l => {
+        l.classList.toggle('is-active', l === a);
+        if (l === a) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
       });
-      movePill(links.find(a => a.classList.contains('is-active')));
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => sio.observe(s));
+      if (!navLinks.querySelector('.nav__dd.is-open')) movePill(a);
+    };
+    const spyOpts = { rootMargin: '-45% 0px -50% 0px' };
+    const sio = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) setActive(owner[en.target.id] || null);
+    }), spyOpts);
+    Object.keys(owner).forEach(id => { const el = document.getElementById(id); el && sio.observe(el); });
+    // nas seções sem item no menu (topo e outras), a pílula some
+    $$('main > section[id]').forEach(sec => { if (!owner[sec.id]) sio.observe(sec); });
+    const current = () => links.find(a => a.classList.contains('is-active'));
     links.forEach(a => a.addEventListener('mouseenter', () => movePill(a)));
-    navLinks.addEventListener('mouseleave', () => movePill(links.find(a => a.classList.contains('is-active'))));
+    navLinks.addEventListener('mouseleave', () => movePill(current()));
+
+    // submenus: abrem ao passar o mouse (com pequena folga para fechar), por toque/clique e pelo teclado
+    const dds = $$('.nav__dd', navLinks);
+    const close = (dd, focus) => {
+      if (!dd || !dd.classList.contains('is-open')) return;
+      dd.classList.remove('is-open'); $('.nav__top', dd).setAttribute('aria-expanded', 'false');
+      if (focus) $('.nav__top', dd).focus();
+    };
+    const open = dd => {
+      dds.forEach(o => o !== dd && close(o));
+      dd.classList.add('is-open'); $('.nav__top', dd).setAttribute('aria-expanded', 'true');
+      movePill($('.nav__top', dd));
+    };
+    dds.forEach(dd => {
+      const top = $('.nav__top', dd); let t = 0, byHover = false;
+      dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(t); if (!dd.classList.contains('is-open')) { byHover = true; open(dd); } } });
+      dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => { close(dd); movePill(current()); }, 220); } });
+      top.addEventListener('click', e => {
+        // aberto pelo mouse: o clique leva à seção. Toque ou teclado: o 1º clique abre o submenu.
+        if (dd.classList.contains('is-open') && byHover && e.detail > 0) { close(dd); return; }
+        e.preventDefault(); byHover = false;
+        if (dd.classList.contains('is-open')) close(dd);
+        else { open(dd); if (e.detail === 0) { const f = $('.mega a', dd); f && f.focus(); } }
+      });
+      top.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(dd); $('.mega a', dd).focus(); } });
+      dd.addEventListener('keydown', e => {
+        const items = $$('.mega a', dd), i = items.indexOf(document.activeElement);
+        if (e.key === 'Escape') { e.preventDefault(); close(dd, true); movePill(current()); }
+        else if (i > -1 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
+      });
+      dd.addEventListener('focusout', e => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) close(dd); });
+      $$('.mega a', dd).forEach(a => a.addEventListener('click', () => { close(dd); movePill(current()); }));
+    });
+    document.addEventListener('pointerdown', e => dds.forEach(dd => !dd.contains(e.target) && close(dd)));
+    addEventListener('scroll', () => dds.forEach(dd => close(dd)), { passive: true });
   }
+
+  // links que já abrem o grupo de módulos certo
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-tab]'); if (!a) return;
+    const tab = document.getElementById('t-' + a.dataset.tab);
+    tab && tab.getAttribute('aria-selected') !== 'true' && tab.click();
+  });
 
   /* ---------- Menu mobile ---------- */
   const drawer = $('#drawer'); const burger = $('.nav__burger');

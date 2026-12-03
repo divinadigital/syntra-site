@@ -53,7 +53,7 @@ function logo_full(): string
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
   <script src="assets/js/boot.js?v=3"></script>
   <script type="application/ld+json"><?= json_encode([
       '@context' => 'https://schema.org',
@@ -117,11 +117,36 @@ function logo_full(): string
 
     <nav aria-label="Principal">
       <ul class="nav__links" id="navLinks">
-        <li><a href="#resultados">Resultados</a></li>
-        <li><a href="#modulos">Módulos</a></li>
-        <li><a href="#processo">Como trabalhamos</a></li>
-        <li><a href="#seguranca">Segurança</a></li>
-        <li><a href="#faq">Dúvidas</a></li>
+        <li><a href="#resultados" data-spy="resultados porque">Resultados</a></li>
+        <li class="nav__dd">
+          <a href="#modulos" class="nav__top" data-spy="modulos laudos jornada" aria-haspopup="true" aria-expanded="false">Plataforma <svg class="nav__caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="mega" role="menu" aria-label="Plataforma">
+            <div class="mega__col">
+              <span class="mega__label">Módulos</span>
+              <a role="menuitem" href="#modulos" data-tab="atendimento"><span class="mega__ic"><?= icon('stetho', 18) ?></span><span><b>Atendimento</b><small>Agenda, recepção, consultório, centro cirúrgico</small></span></a>
+              <a role="menuitem" href="#modulos" data-tab="financeiro"><span class="mega__ic"><?= icon('wallet', 18) ?></span><span><b>Financeiro</b><small>Faturamento TISS, glosas, repasse médico</small></span></a>
+              <a role="menuitem" href="#modulos" data-tab="gestao"><span class="mega__ic"><?= icon('chart', 18) ?></span><span><b>Gestão</b><small>BI, estoque, compras, comunicação da equipe</small></span></a>
+            </div>
+            <div class="mega__col">
+              <span class="mega__label">Em destaque</span>
+              <a role="menuitem" href="#laudos"><span class="mega__ic"><?= icon('file', 18) ?></span><span><b>Laudos com ditado</b><small>Editor, CID-10, laudo falado e fotos do exame</small></span></a>
+              <a role="menuitem" href="#jornada"><span class="mega__ic"><?= icon('users', 18) ?></span><span><b>Fluxo do paciente</b><small>Da marcação à guia, sem digitar duas vezes</small></span></a>
+              <a role="menuitem" href="#seguranca"><span class="mega__ic"><?= icon('shield', 18) ?></span><span><b>Integrações e segurança</b><small>Memed, PACS, NF-e, LGPD e auditoria</small></span></a>
+            </div>
+          </div>
+        </li>
+        <li class="nav__dd">
+          <a href="#implantacao" class="nav__top" data-spy="implantacao paraquem processo" aria-haspopup="true" aria-expanded="false">Como trabalhamos <svg class="nav__caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="mega mega--sm" role="menu" aria-label="Como trabalhamos">
+            <div class="mega__col">
+              <a role="menuitem" href="#implantacao"><span class="mega__ic"><?= icon('zap', 18) ?></span><span><b>Implantação</b><small>Virada acompanhada, sem parar a clínica</small></span></a>
+              <a role="menuitem" href="#paraquem"><span class="mega__ic"><?= icon('hospital', 18) ?></span><span><b>Para quem</b><small>Clínicas, centros de diagnóstico e hospitais</small></span></a>
+              <a role="menuitem" href="#processo"><span class="mega__ic"><?= icon('check', 18) ?></span><span><b>Etapas do projeto</b><small>Do diagnóstico à evolução contínua</small></span></a>
+            </div>
+          </div>
+        </li>
+        <li><a href="#seguranca" data-spy="seguranca">Segurança</a></li>
+        <li><a href="#faq" data-spy="faq contato">Dúvidas</a></li>
         <li class="nav__pill" aria-hidden="true"></li>
       </ul>
     </nav>
@@ -147,7 +172,16 @@ function logo_full(): string
     </div>
     <ul>
       <li><a href="#resultados" data-close>Resultados <?= icon('arrow', 18) ?></a></li>
-      <li><a href="#modulos" data-close>Módulos <?= icon('arrow', 18) ?></a></li>
+      <li class="drawer__grp"><span>Plataforma</span>
+        <div class="drawer__sub">
+          <a href="#modulos" data-tab="atendimento" data-close><?= icon('stetho', 16) ?> Atendimento</a>
+          <a href="#modulos" data-tab="financeiro" data-close><?= icon('wallet', 16) ?> Financeiro</a>
+          <a href="#modulos" data-tab="gestao" data-close><?= icon('chart', 16) ?> Gestão</a>
+          <a href="#laudos" data-close><?= icon('file', 16) ?> Laudos</a>
+          <a href="#jornada" data-close><?= icon('users', 16) ?> Fluxo do paciente</a>
+          <a href="#implantacao" data-close><?= icon('zap', 16) ?> Implantação</a>
+        </div>
+      </li>
       <li><a href="#processo" data-close>Como trabalhamos <?= icon('arrow', 18) ?></a></li>
       <li><a href="#seguranca" data-close>Segurança <?= icon('arrow', 18) ?></a></li>
       <li><a href="#faq" data-close>Dúvidas <?= icon('arrow', 18) ?></a></li>
