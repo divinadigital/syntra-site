@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=Lato:wght@900&display=swap" rel="stylesheet">
+<style>
+  /* Imagem de compartilhamento 1200x630 (WhatsApp, LinkedIn, Facebook) */
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: "Inter", "Segoe UI", sans-serif; color: #fff; position: relative;
+    background: radial-gradient(900px 500px at 95% 110%, rgba(46,140,235,.6), transparent 60%), linear-gradient(135deg, #0b2f57, #0f4f93 55%, #1268bf); }
+  svg.net { position: absolute; inset: 0; opacity: .5; }
+  .in { position: absolute; inset: 0; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 18px; }
+  .logo svg { width: 76px; height: 76px; }
+  .logo b { font-family: "Lato", sans-serif; font-weight: 900; font-size: 52px; letter-spacing: -.01em; }
+  .eyebrow { font-size: 22px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #9fd0ff; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 92px; line-height: 1.02; letter-spacing: -.04em; font-weight: 800; }
+  h1 em { font-style: normal; color: #9fd0ff; }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chips span { font-size: 23px; font-weight: 500; padding: 10px 20px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #e3f0ff; }
+</style>
+</head>
+<body>
+<svg class="net" viewBox="0 0 1200 630" fill="none" stroke="#9fd0ff" stroke-width="1.2">
+  <path d="M820 90 940 150 1080 80M940 150 1010 290 1140 250M1010 290 900 400 1060 470 1150 400M900 400 780 330 820 90M780 330 660 420M1060 470 980 570"/>
+  <g fill="#cfe6ff" stroke="none"><circle cx="820" cy="90" r="5"/><circle cx="940" cy="150" r="6"/><circle cx="1080" cy="80" r="4"/><circle cx="1010" cy="290" r="7"/><circle cx="1140" cy="250" r="4"/><circle cx="900" cy="400" r="6"/><circle cx="1060" cy="470" r="5"/><circle cx="1150" cy="400" r="4"/><circle cx="780" cy="330" r="5"/><circle cx="660" cy="420" r="4"/><circle cx="980" cy="570" r="4"/></g>
+</svg>
+<div class="in">
+  <div class="logo">
+    <svg viewBox="0 0 1024 1024"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a7ad6"/><stop offset="1" stop-color="#0e9de2"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g stroke="#eaf3fa" stroke-width="54" stroke-linecap="round"><path d="M288 318 512 512M736 288 512 512M384 768 512 512M768 704 512 512"/></g><g fill="#fff"><circle cx="512" cy="512" r="98"/><circle cx="288" cy="318" r="67"/><circle cx="736" cy="288" r="67"/><circle cx="384" cy="768" r="67"/><circle cx="768" cy="704" r="67"/></g></svg>
+    <b>Syntra</b>
+  </div>
+  <div>
+    <div class="eyebrow">Sistema de gestão para clínicas e hospitais</div>
+    <h1>A sinapse da<br>sua <em>clínica.</em></h1>
+  </div>
+  <div class="chips"><span>Agenda</span><span>Laudos com ditado</span><span>Faturamento TISS</span><span>Financeiro</span><span>BI</span></div>
+</div>
+</body>
+</html>

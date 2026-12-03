@@ -13,26 +13,26 @@ window.SYNTRA_CONFIG = {
     "end": "18:00"
   },
   "messages": {
-    "hero": "Olá! Vim pelo site da Syntra e quero conhecer o sistema para a minha clínica.",
-    "nav": "Olá! Quero falar com um especialista da Syntra.",
-    "modulos": "Olá! Quero entender melhor os módulos da Syntra.",
+    "hero": "Olá! Gostaria de agendar uma demonstração executiva da Syntra para a minha operação.",
+    "nav": "Olá! Gostaria de agendar uma demonstração da Syntra.",
+    "modulos": "Olá! Gostaria de receber uma proposta personalizada da Syntra para a minha operação.",
     "implantacao": "Olá! Quero saber como funciona a implantação da Syntra.",
     "demo": "Olá! Gostaria de agendar uma demonstração da Syntra.",
-    "faq": "Olá! Não achei minha dúvida no FAQ, pode me ajudar?",
+    "faq": "Olá! Gostaria de falar com um consultor da Syntra.",
     "flutuante": "Olá! Estou no site da Syntra e tenho uma dúvida.",
     "instagram": "Olá! Vim pelo Instagram da Syntra e quero falar com um especialista.",
+    "proposta": "Olá! Gostaria de iniciar um diagnóstico da minha operação com a Syntra.",
     "default": "Olá! Vim pelo site da Syntra."
   },
   "hero": {
-    "eyebrow": "Gestão para clínicas e hospitais",
+    "eyebrow": "Plataforma de gestão para clínicas e hospitais",
     "title": "A sinapse da sua",
     "highlight": "clínica.",
-    "lead": "Agenda, recepção, laudo com ditado, faturamento de convênio e BI conversando entre si. Um cadastro, um login, uma fonte de verdade — do agendamento ao laudo liberado.",
+    "lead": "Agenda, laudos, faturamento de convênio e indicadores de gestão numa só plataforma — para clínicas e hospitais que não podem parar, perder receita nem atrasar um laudo.",
     "chips": [
-      "Implantação guiada",
-      "TISS / TUSS",
-      "PACS / DICOM",
-      "Modo claro e escuro"
+      "Implantação acompanhada",
+      "Faturamento TISS integrado",
+      "Dados de saúde protegidos"
     ]
   },
   "features": {

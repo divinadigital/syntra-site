@@ -86,6 +86,7 @@
     if (!v('nome') || v('website')) return;
     var L = ['Olá! Vim pelo site da Syntra.'];
     L.push('Sou ' + v('nome') + (v('clinica') ? ', da ' + v('clinica') + '.' : '.'));
+    if (v('cargo')) L.push('Cargo: ' + v('cargo') + '.');
     if (v('perfil')) L.push('Tipo de operação: ' + v('perfil') + '.');
     if (v('equipe')) L.push('Profissionais de saúde: ' + v('equipe') + '.');
     if (v('assunto')) L.push('Quero conversar sobre: ' + v('assunto') + '.');

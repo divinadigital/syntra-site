@@ -28,14 +28,15 @@ const BUSINESS_END   = '18:00';
 
 /** Mensagens pré-preenchidas por origem do clique — o atendente sabe de onde veio o lead. */
 const CTA_MESSAGES = [
-    'hero'        => 'Olá! Vim pelo site da Syntra e quero conhecer o sistema para a minha clínica.',
-    'nav'         => 'Olá! Quero falar com um especialista da Syntra.',
-    'modulos'     => 'Olá! Quero entender melhor os módulos da Syntra.',
+    'hero'        => 'Olá! Gostaria de agendar uma demonstração executiva da Syntra para a minha operação.',
+    'nav'         => 'Olá! Gostaria de agendar uma demonstração da Syntra.',
+    'modulos'     => 'Olá! Gostaria de receber uma proposta personalizada da Syntra para a minha operação.',
     'implantacao' => 'Olá! Quero saber como funciona a implantação da Syntra.',
     'faturamento' => 'Olá! Quero saber como a Syntra cuida do faturamento e convênios (TISS).',
     'demo'        => 'Olá! Gostaria de agendar uma demonstração da Syntra.',
     'flutuante'   => 'Olá! Estou no site da Syntra e tenho uma dúvida.',
-    'faq'         => 'Olá! Não achei minha dúvida no FAQ, pode me ajudar?',
+    'faq'         => 'Olá! Gostaria de falar com um consultor da Syntra.',
+    'proposta'    => 'Olá! Gostaria de iniciar um diagnóstico da minha operação com a Syntra.',
     'default'     => 'Olá! Vim pelo site da Syntra.',
 ];
 

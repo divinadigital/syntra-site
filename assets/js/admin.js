@@ -9,7 +9,7 @@
   var PATH = 'config.js', BRANCH = 'main';
   var MSG_LABELS = {
     hero: 'Botão principal do topo', nav: 'Botão do menu (topo da página)', modulos: 'Seção Módulos',
-    implantacao: 'Seção Implantação', demo: 'Demonstração, Laudos e "Para quem"', faq: 'Dúvidas (FAQ)',
+    implantacao: 'Seção Implantação', proposta: 'Como trabalhamos (diagnóstico)', demo: 'Demonstração, Laudos e "Para quem"', faq: 'Dúvidas (FAQ)',
     flutuante: 'Botão flutuante do WhatsApp', instagram: 'Link da bio do Instagram', 'default': 'Rodapé e demais botões'
   };
   var FEATURES = {

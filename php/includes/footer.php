@@ -9,16 +9,17 @@
       <div>
         <h2 class="footer__h">Produto</h2>
         <ul>
+          <li><a href="#resultados">Resultados</a></li>
           <li><a href="#modulos">Módulos</a></li>
+          <li><a href="#processo">Como trabalhamos</a></li>
           <li><a href="#laudos">Laudos</a></li>
-          <li><a href="#implantacao">Implantação</a></li>
           <li><a href="#seguranca">Segurança</a></li>
         </ul>
       </div>
       <div>
         <h2 class="footer__h">Atendimento</h2>
         <ul>
-          <li><a href="<?= cta('demo') ?>">Agendar demonstração</a></li>
+          <li><a href="<?= cta('demo') ?>">Agendar demonstração executiva</a></li>
           <li><a href="<?= cta('implantacao') ?>">Implantação e migração</a></li>
           <li><a href="mailto:<?= CONTACT_EMAIL ?>" data-cfg-email><?= CONTACT_EMAIL ?></a></li>
         </ul>
@@ -46,6 +47,6 @@
   <a class="fab__btn" href="<?= cta('flutuante') ?>" data-cta="flutuante" aria-label="Falar com um atendente no WhatsApp"><?= icon('whatsapp', 28) ?></a>
 </div>
 
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

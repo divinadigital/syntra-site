@@ -13,7 +13,8 @@ $faqs = [
     ['Funciona com convênios?', 'Sim. O faturamento usa os padrões TISS e TUSS, lê XML de convênio e mantém os dados da clínica (CNES, registro ANS) num só lugar.'],
     ['Consigo migrar do meu sistema atual?', 'Sim. Exportando os dados em planilha (CSV), a importação valida linha a linha antes de gravar. Para bases maiores, nossa equipe ajuda na migração.'],
     ['Como ficam a segurança e a LGPD?', 'Cada usuário tem um perfil de acesso, as ações sensíveis ficam na auditoria e a saúde do sistema é monitorada (backups, importação, arquivos). O recurso de texto automático pode rodar num modelo dentro da rede da clínica.'],
-    ['Quanto custa?', 'O valor depende dos módulos e do número de profissionais. Fale com um atendente: em poucos minutos ele monta uma proposta para a sua operação.'],
+    ['Atende redes com várias unidades?', 'Sim. As unidades ficam na mesma base, com perfis de acesso por unidade, painel consolidado para a diretoria e recebimento de exames e fotos de outros endereços.'],
+    ['Quanto custa?', 'O investimento depende dos módulos, do número de unidades e de profissionais. A proposta é montada depois do diagnóstico da operação, sem compromisso.'],
 ];
 
 $modules = [
@@ -80,20 +81,19 @@ require __DIR__ . '/includes/header.php';
   <div class="wrap hero__grid">
     <div>
       <span class="eyebrow" data-reveal><span class="presence"><span class="dot <?= $online ? '' : 'dot--off' ?>"></span></span>
-        <span class="shiny" data-cfg="hero.eyebrow">Gestão para clínicas e hospitais</span></span>
+        <span data-cfg="hero.eyebrow">Plataforma de gestão para clínicas e hospitais</span></span>
       <h1 class="h1 split-text" data-split data-cfg-title>A sinapse da sua <em>clínica.</em></h1>
-      <p class="lead" data-reveal style="--i:3" data-cfg="hero.lead">Agenda, recepção, laudo com ditado, faturamento de convênio e BI conversando entre si. Um cadastro, um login, uma fonte de verdade — do agendamento ao laudo liberado.</p>
+      <p class="lead" data-reveal style="--i:3" data-cfg="hero.lead">Agenda, laudos, faturamento de convênio e indicadores de gestão numa só plataforma — para clínicas e hospitais que não podem parar, perder receita nem atrasar um laudo.</p>
       <div class="cta-row" data-reveal style="--i:4">
-        <a class="btn btn--primary magnetic" href="<?= cta('hero') ?>" data-cta="hero"><?= icon('whatsapp') ?> Falar com um especialista <?= icon('arrow', 18, 'i-arrow') ?></a>
-        <a class="btn btn--on-dark" href="#modulos">Ver os módulos</a>
+        <a class="btn btn--primary magnetic" href="<?= cta('hero') ?>" data-cta="hero"><?= icon('calendar') ?> Agendar demonstração executiva <?= icon('arrow', 18, 'i-arrow') ?></a>
+        <a class="btn btn--on-dark" href="#resultados">Conhecer a plataforma</a>
       </div>
       <p class="cta-note" data-reveal style="--i:5"><?= icon('clock', 16) ?>
         <?= $online ? 'Atendente online agora — resposta em minutos, sem compromisso.' : 'Fora do horário? Deixe sua mensagem — respondemos no próximo horário comercial.' ?></p>
       <div class="hero__chips" data-reveal style="--i:6" data-cfg-chips>
-        <span class="chip"><?= icon('check', 14) ?> Implantação guiada</span>
-        <span class="chip"><?= icon('check', 14) ?> TISS / TUSS</span>
-        <span class="chip"><?= icon('check', 14) ?> PACS / DICOM</span>
-        <span class="chip"><?= icon('check', 14) ?> Modo claro e escuro</span>
+        <span class="chip"><?= icon('check', 14) ?> Implantação acompanhada</span>
+        <span class="chip"><?= icon('check', 14) ?> Faturamento TISS integrado</span>
+        <span class="chip"><?= icon('check', 14) ?> Dados de saúde protegidos</span>
       </div>
     </div>
 
@@ -157,15 +157,29 @@ require __DIR__ . '/includes/header.php';
   <div class="hero__fade"></div>
 </section>
 
-<!-- =================== ESPECIALIDADES =================== -->
-<section class="section--tight" aria-label="Especialidades atendidas">
-  <p class="trust-title" data-reveal>Kits prontos por especialidade — procedimentos, modelos de laudo, frases e materiais</p>
-  <div class="marquee" data-reveal>
-    <div class="marquee__track">
-      <?php for ($k = 0; $k < 2; $k++): foreach ($specialties as $s): ?>
-        <span class="chip" <?= $k ? 'aria-hidden="true"' : '' ?>><?= icon('sparkle', 15) ?> <?= e($s) ?></span>
-      <?php endforeach; endfor; ?>
+<!-- =================== RESULTADOS PARA A GESTÃO =================== -->
+<section class="section results" id="resultados">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-reveal>Para quem decide</span>
+      <h2 class="h2 split-text" data-split>O que muda na gestão da sua operação.</h2>
+      <p class="lead" data-reveal>Menos retrabalho na ponta, mais controle na direção. A Syntra conecta o atendimento ao faturamento e aos indicadores, para a gestão enxergar a operação inteira em tempo real.</p>
     </div>
+    <div class="results__grid">
+      <?php foreach ([
+          ['receipt', 'Receita protegida',      'A guia TISS nasce do que foi feito no atendimento, com códigos TUSS. Menos digitação, menos glosa e retrabalho no fim do mês.'],
+          ['file',    'Laudos no prazo',        'Pendências por médico, alerta de atraso e travas de segurança clínica. Nada fica esquecido entre o exame e a liberação.'],
+          ['chart',   'Decisão com dados',      'Produção por médico, faltas, receita e despesa em 12 meses, num painel que pode ir para a TV da diretoria.'],
+          ['building','Operação que escala',    'Várias unidades na mesma base, com perfis de acesso, auditoria e monitoramento automático do sistema.'],
+      ] as $i => [$ic, $t, $d]): ?>
+        <article class="result" data-reveal style="--i:<?= $i ?>">
+          <span class="result__ic"><?= icon($ic, 22) ?></span>
+          <h3><?= $t ?></h3>
+          <p><?= $d ?></p>
+        </article>
+      <?php endforeach; ?>
+    </div>
+    <p class="results__spec" data-reveal>Kits prontos por especialidade: <?= e(implode(' · ', $specialties)) ?>.</p>
   </div>
 </section>
 
@@ -237,8 +251,8 @@ require __DIR__ . '/includes/header.php';
     <?php $first = false; endforeach; ?>
 
     <div class="mods-cta" data-reveal>
-      <p>Não sabe por onde começar? Um especialista monta o pacote certo para a sua operação.</p>
-      <a class="btn btn--primary magnetic" href="<?= cta('modulos') ?>" data-cta="modulos"><?= icon('whatsapp', 18) ?> Montar meu pacote <?= icon('arrow', 18, 'i-arrow') ?></a>
+      <p>Cada operação é diferente. Montamos a proposta a partir dos seus fluxos, especialidades e convênios.</p>
+      <a class="btn btn--primary magnetic" href="<?= cta('modulos') ?>" data-cta="modulos">Solicitar proposta personalizada <?= icon('arrow', 18, 'i-arrow') ?></a>
     </div>
   </div>
 </section>
@@ -256,7 +270,7 @@ require __DIR__ . '/includes/header.php';
         <li data-reveal style="--i:3"><?= icon('alert', 22) ?><span><b>Travas de segurança clínica:</b> "alergia não perguntada", achado crítico para o solicitante e biópsia atrasada.</span></li>
       </ul>
       <div class="cta-row" data-reveal style="--i:4">
-        <a class="btn btn--primary magnetic" href="<?= cta('demo') ?>" data-cta="laudos"><?= icon('whatsapp', 18) ?> Ver uma demonstração ao vivo</a>
+        <a class="btn btn--primary magnetic" href="<?= cta('demo') ?>" data-cta="laudos"><?= icon('calendar', 18) ?> Agendar demonstração</a>
       </div>
     </div>
 
@@ -324,13 +338,13 @@ require __DIR__ . '/includes/header.php';
       <p class="lead" data-reveal>Um assistente mostra o que falta para a sua clínica começar e leva direto à tela certa. Traga pacientes, procedimentos e profissionais de uma planilha, com prévia, validação linha a linha e opção de desfazer.</p>
       <div class="stats" data-reveal>
         <div class="stat"><b class="tnum" data-count="<?= array_sum(array_map(fn($g) => count($g['items']), $modules)) ?>">0</b><span>módulos integrados</span></div>
-        <div class="stat"><b>CSV</b><span>importação com desfazer</span></div>
-        <div class="stat"><b>PWA</b><span>instala no PC e no celular</span></div>
+        <div class="stat"><b>1</b><span>cadastro por paciente, em todos os módulos</span></div>
+        <div class="stat"><b>TISS</b><span>faturamento de convênio integrado</span></div>
       </div>
       <div class="cta-row" data-reveal>
-        <a class="btn btn--primary magnetic" href="<?= cta('implantacao') ?>" data-cta="implantacao"><?= icon('whatsapp', 18) ?> Planejar minha implantação</a>
+        <a class="btn btn--primary magnetic" href="<?= cta('implantacao') ?>" data-cta="implantacao">Planejar a implantação <?= icon('arrow', 18, 'i-arrow') ?></a>
       </div>
-      <p class="cta-note" data-reveal><?= icon('shield', 16) ?> Vindo de outro sistema? Ajudamos a migrar seus dados.</p>
+      <p class="cta-note" data-reveal><?= icon('shield', 16) ?> Vindo de outro sistema? A migração dos dados é feita com a nossa equipe.</p>
     </div>
 
     <div class="onb__card" data-reveal data-onboarding>
@@ -388,21 +402,50 @@ require __DIR__ . '/includes/header.php';
       ] as $i => [$ic, $t, $d, $o]): ?>
         <a href="<?= cta('demo') ?>&perfil=<?= $o ?>" data-cta="perfil-<?= $o ?>" data-reveal style="--i:<?= $i ?>">
           <?= icon($ic, 26) ?><h3><?= $t ?></h3><p><?= $d ?></p>
-          <span class="more">Falar sobre o meu caso <?= icon('arrow', 16) ?></span>
+          <span class="more">Conversar sobre a minha operação <?= icon('arrow', 16) ?></span>
         </a>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
 
+<!-- =================== COMO TRABALHAMOS =================== -->
+<section class="section process" id="processo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-reveal>Como trabalhamos</span>
+      <h2 class="h2 split-text" data-split>Da primeira conversa à operação rodando.</h2>
+      <p class="lead" data-reveal>Um processo conduzido junto com a sua equipe, para a troca de sistema não parar o atendimento.</p>
+    </div>
+    <ol class="process__list">
+      <?php foreach ([
+          ['Diagnóstico da operação', 'Uma conversa com a gestão para entender fluxos, especialidades, convênios e o que precisa melhorar.'],
+          ['Demonstração no seu cenário', 'A plataforma apresentada com a rotina da sua clínica ou hospital, não com um roteiro genérico.'],
+          ['Implantação acompanhada', 'Migração dos dados, kit da especialidade, configuração dos acessos e treinamento das equipes.'],
+          ['Acompanhamento contínuo', 'Suporte depois da virada e monitoramento automático de importações, PACS e backups.'],
+      ] as $i => [$t, $d]): ?>
+        <li class="process__step" data-reveal style="--i:<?= $i ?>">
+          <span class="process__n tnum"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+          <h3><?= $t ?></h3>
+          <p><?= $d ?></p>
+        </li>
+      <?php endforeach; ?>
+    </ol>
+    <div class="process__cta" data-reveal>
+      <a class="btn btn--primary magnetic" href="<?= cta('proposta') ?>" data-cta="proposta">Começar pelo diagnóstico <?= icon('arrow', 18, 'i-arrow') ?></a>
+      <p class="cta-note"><?= icon('clock', 16) ?> Sem compromisso. A conversa começa pelo WhatsApp e segue no canal que você preferir.</p>
+    </div>
+  </div>
+</section>
+
 <!-- =================== FAQ =================== -->
-<section class="section" id="faq" style="padding-top:0">
+<section class="section" id="faq">
   <div class="wrap faq">
     <div class="faq__aside">
       <span class="eyebrow" data-reveal>Dúvidas</span>
       <h2 class="h2 split-text" data-split>Perguntas frequentes.</h2>
-      <p class="lead" data-reveal>Não achou a sua? Um atendente responde pelo WhatsApp.</p>
-      <div class="cta-row" data-reveal><a class="btn btn--ghost" href="<?= cta('faq') ?>" data-cta="faq"><?= icon('whatsapp', 18) ?> Perguntar a um atendente</a></div>
+      <p class="lead" data-reveal>Não encontrou o que procura? Um consultor responde pelo WhatsApp.</p>
+      <div class="cta-row" data-reveal><a class="btn btn--ghost" href="<?= cta('faq') ?>" data-cta="faq"><?= icon('whatsapp', 18) ?> Falar com um consultor</a></div>
     </div>
     <div class="acc" data-acc>
       <?php foreach ($faqs as $i => [$q, $a]): ?>
@@ -421,15 +464,15 @@ require __DIR__ . '/includes/header.php';
     <div class="final" data-reveal>
       <canvas data-synapse data-density="0.6" aria-hidden="true"></canvas>
       <div>
-        <span class="eyebrow">Fale com a gente</span>
-        <h2 class="h2" style="margin-top:14px">Veja a Syntra funcionando com a rotina da sua clínica.</h2>
-        <p class="lead">Conte em 20 segundos como é a sua operação. O atendente recebe tudo no WhatsApp e já começa a conversa no ponto certo.</p>
+        <span class="eyebrow">Demonstração executiva</span>
+        <h2 class="h2" style="margin-top:14px">Veja a Syntra aplicada à realidade da sua operação.</h2>
+        <p class="lead">Conte em poucos segundos como é a sua operação. Um consultor recebe as informações e prepara uma apresentação feita para o seu cenário.</p>
         <p class="cta-note" style="color:rgb(226 238 252 / .8)"><span class="dot <?= $online ? '' : 'dot--off' ?>"></span>
           <span data-hours-short><?= $online ? 'Atendentes online agora' : 'Atendimento humano seg. a sex., ' . BUSINESS_START . '–' . BUSINESS_END ?></span></p>
       </div>
 
       <form class="form" method="post" action="atendimento.php?origem=form" data-form novalidate>
-        <h3>Falar com um especialista</h3>
+        <h3>Agendar demonstração</h3>
         <p>Só o nome é obrigatório.</p>
         <div class="field">
           <label for="f-nome">Seu nome</label>
@@ -439,6 +482,13 @@ require __DIR__ . '/includes/header.php';
         <div class="field">
           <label for="f-clinica">Clínica ou hospital</label>
           <input id="f-clinica" name="clinica" autocomplete="organization" maxlength="80" placeholder="Ex.: Clínica Bem Viver">
+        </div>
+        <div class="field">
+          <label for="f-cargo">Seu cargo</label>
+          <select id="f-cargo" name="cargo">
+            <option value="">Selecione</option>
+            <option>Sócio ou diretor</option><option>Gestor ou administrador</option><option>Médico responsável</option><option>TI</option><option>Outro</option>
+          </select>
         </div>
         <fieldset class="field">
           <legend>Tipo de operação</legend>
@@ -459,14 +509,14 @@ require __DIR__ . '/includes/header.php';
           <div class="field">
             <label for="f-assunto">Quero falar sobre</label>
             <select id="f-assunto" name="assunto">
-              <option>Demonstração</option><option>Preços e planos</option><option>Implantação</option><option>Migração de dados</option><option>Faturamento / convênios</option>
+              <option>Demonstração</option><option>Proposta comercial</option><option>Implantação</option><option>Migração de dados</option><option>Faturamento / convênios</option>
             </select>
           </div>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn--wa magnetic" type="submit"><?= icon('whatsapp') ?> Continuar no WhatsApp <?= icon('arrow', 18, 'i-arrow') ?></button>
+        <button class="btn btn--primary magnetic" type="submit"><?= icon('calendar') ?> Solicitar demonstração <?= icon('arrow', 18, 'i-arrow') ?></button>
         <p class="form__msg" data-form-msg role="status" hidden>Abrimos o WhatsApp em outra aba com a sua mensagem. <a data-form-link href="#" target="_blank" rel="noopener" hidden>Não abriu? Abrir conversa</a></p>
-        <small>Abrimos o WhatsApp com a mensagem pronta. Nada é enviado sem você confirmar.</small>
+        <small>A conversa abre no WhatsApp com a mensagem pronta. Nada é enviado sem você confirmar.</small>
       </form>
     </div>
   </div>

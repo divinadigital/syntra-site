@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $nome    = clean('nome', 60);
     $clinica = clean('clinica', 80);
+    $cargo   = clean('cargo', 40);
     $perfil  = clean('perfil', 40);
     $equipe  = clean('equipe', 20);
     $assunto = clean('assunto', 40);
@@ -48,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $lines = ['Olá! Vim pelo site da Syntra.'];
     if ($nome !== '')    $lines[] = "Sou {$nome}" . ($clinica !== '' ? ", da {$clinica}." : '.');
     elseif ($clinica !== '') $lines[] = "Falo pela {$clinica}.";
+    if ($cargo !== '')   $lines[] = "Cargo: {$cargo}.";
     if ($perfil !== '')  $lines[] = "Tipo de operação: {$perfil}.";
     if ($equipe !== '')  $lines[] = "Profissionais de saúde: {$equipe}.";
     if ($assunto !== '') $lines[] = "Quero conversar sobre: {$assunto}.";
