@@ -64,53 +64,78 @@
   /* ---------- Abertura: logo no centro, azul que se recolhe até o menu ---------- */
   if (introOn) {
     const veil = $('#intro'), logo = $('#introLogo');
-    const target = $('.nav .logo .logo-mark'), mark = logo && $('.intro__mark', logo);
-    let done = false;
+    const disc = veil && $('.intro__disc', veil);
+    const navLogo = $('.nav .logo');
+    const tMark = navLogo && $('.logo-mark', navLogo), tWord = navLogo && $('.logo__word', navLogo);
+    const mark = logo && $('.intro__mark', logo), word = logo && $('.intro__word', logo);
+    let done = false, leaving = false, heroShown = false, timer = 0;
+    const showHero = () => { if (!heroShown) { heroShown = true; revealHero(); } };
     const finish = () => {
       if (done) return; done = true;
-      root.classList.remove('is-intro', 'is-intro-out', 'is-intro-on');
+      clearTimeout(timer);
+      root.classList.remove('is-intro', 'is-intro-out', 'is-intro-on', 'is-intro-land');
       veil && veil.remove(); logo && logo.remove();
       try { sessionStorage.setItem('syntra-intro', '1'); } catch (e) {}
-      revealHero();
+      showHero();
+    };
+    // O azul é um disco centrado no logo do menu, grande o bastante para cobrir a tela.
+    // Encolher um disco é só "transform": o navegador anima sem redesenhar a página (bem mais fluido que clip-path).
+    const placeDisc = () => {
+      if (!disc || !tMark) return;
+      const r = tMark.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const R = Math.ceil(Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy))) + 4;
+      const st = disc.style;
+      st.width = st.height = 2 * R + 'px';
+      st.left = cx - R + 'px'; st.top = cy - R + 'px';
+      st.setProperty('--gx', innerWidth / 2 - cx + R + 'px');
+      st.setProperty('--gy', innerHeight * .55 - cy + R + 'px');
+    };
+    // leva um elemento até o retângulo de outro, só com translate + scale (centro a centro)
+    const fly = (el, to, D, ease) => {
+      el.style.animation = 'none';
+      const a = el.getBoundingClientRect(), b = to.getBoundingClientRect();
+      const k = b.width / a.width;
+      const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+      return el.animate([
+        { transform: 'translate3d(0,0,0) scale(1)' },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${k})` }
+      ], { duration: D, easing: ease, fill: 'forwards' });
     };
     const leave = () => {
-      if (!veil || !logo || !target || !mark || scrollY > 80) { finish(); return; }
-      root.classList.add('is-intro-out');
-      const t = target.getBoundingClientRect(), l = logo.getBoundingClientRect(), m = mark.getBoundingClientRect();
-      const k = t.width / m.width;
-      // o logo encolhe a partir do canto do ícone até encaixar no ícone do menu
-      logo.style.transformOrigin = `${m.left - l.left}px ${m.top - l.top}px`;
-      const dx = t.left - m.left, dy = t.top - m.top;
-      const ease = 'cubic-bezier(.76,0,.24,1)';
-      const fly = logo.animate([
-        { transform: 'translate(-50%, -50%)', offset: 0 },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${k})` }
-      ], { duration: 1150, easing: ease, fill: 'forwards' });
-      // o azul se recolhe num círculo até o logo do menu e esmaece
-      const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
-      const r = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
-      veil.animate([
-        { clipPath: `circle(${r}px at ${cx}px ${cy}px)`, opacity: 1 },
-        { clipPath: `circle(${r * .35}px at ${cx}px ${cy}px)`, opacity: .9, offset: .6 },
-        { clipPath: `circle(0px at ${cx}px ${cy}px)`, opacity: 0 }
-      ], { duration: 1150, easing: ease, fill: 'forwards' });
-      fly.finished.then(finish, finish);
+      if (leaving || done) return; leaving = true;
+      clearTimeout(timer);
+      if (!veil || !disc || !mark || !word || !tMark || !tWord || scrollY > 80) { finish(); return; }
+      placeDisc();
+      root.classList.add('is-intro-out');            // o fundo liso some; fica só o disco
+      const D = 1050, ease = 'cubic-bezier(.65,0,.2,1)';
+      disc.animate([
+        { transform: 'scale(1)', opacity: 1 },
+        { transform: 'scale(.4)', opacity: .9, offset: .55 },
+        { transform: 'scale(.012)', opacity: 0 }
+      ], { duration: D * .92, easing: ease, fill: 'forwards' });
+      const flights = [fly(mark, tMark, D, ease), fly(word, tWord, D, ease)];
+      setTimeout(showHero, D * .45);                // o título começa a entrar enquanto o logo ainda viaja
+      Promise.all(flights.map(f => f.finished)).then(() => {
+        // pousou: o logo do menu aparece por baixo e o da abertura se desfaz suavemente
+        root.classList.add('is-intro-land');
+        logo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out', fill: 'forwards' })
+          .finished.then(finish, finish);
+      }, finish);
     };
     // só conta o tempo depois que a página está de fato pintada (fontes carregadas ou 1,2 s no máximo)
-    let timer = 0;
     const start = () => {
       window.__introStart = performance.now();
+      placeDisc();
       logo && logo.classList.add('is-on'); root.classList.add('is-intro-on');
-      timer = setTimeout(leave, 1500);   // entra, respira um instante e sai
+      timer = setTimeout(leave, 1350);   // entra, respira um instante e sai
       setTimeout(finish, 4200);          // nunca prende a página
     };
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     Promise.race([fontsReady, new Promise(r => setTimeout(r, 1200))])
       .then(() => requestAnimationFrame(() => requestAnimationFrame(start)));
     // clique ou tecla pula a espera
-    const skip = () => { clearTimeout(timer); leave(); };
-    veil && veil.addEventListener('pointerdown', skip, { once: true });
-    addEventListener('keydown', skip, { once: true });
+    veil && veil.addEventListener('pointerdown', leave, { once: true });
+    addEventListener('keydown', () => { if (window.__introStart) leave(); }, { once: true });
   }
 
   /* ---------- Contadores (count up) ---------- */

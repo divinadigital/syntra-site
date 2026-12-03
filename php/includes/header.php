@@ -53,7 +53,7 @@ function logo_full(): string
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
   <script src="assets/js/boot.js?v=3"></script>
   <script type="application/ld+json"><?= json_encode([
       '@context' => 'https://schema.org',
@@ -107,7 +107,7 @@ function logo_full(): string
 </head>
 <body>
 <!-- Abertura: só aparece na primeira visita da sessão (boot.js decide; main.js anima) -->
-<div class="intro" id="intro" aria-hidden="true"><div class="intro__sheen"></div></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro__disc"></div><div class="intro__sheen"></div></div>
 <div class="intro__logo" id="introLogo" aria-hidden="true"><?= logo_mark('intro__mark') ?><span class="intro__word">Syntra</span></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
