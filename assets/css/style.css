@@ -677,3 +677,25 @@ html.is-intro-on .intro__sheen { animation-play-state: running; }
   .intro__word { font-size: 46px; }
 }
 @media (prefers-reduced-motion: reduce) { html.is-intro .intro, html.is-intro .intro__logo { display: none; } html.is-intro body { overflow: auto; } }
+
+/* Faturamento ponta a ponta: as 5 etapas, sobre a faixa azul-marinho */
+.billing { margin-top: 20px; padding: 24px 26px 26px; border-radius: var(--radius-l); background: rgb(8 30 58 / .45); border: 1px solid rgb(255 255 255 / .12); }
+.billing__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.billing__head b { font-size: 17px; letter-spacing: -0.01em; color: #fff; }
+.billing__head span { font-size: 14px; color: rgb(226 238 252 / .7); }
+.billing__steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; position: relative; }
+.billing__steps::before { content: ""; position: absolute; left: 14px; right: 14px; top: 14px; height: 2px; background: linear-gradient(90deg, #9fd0ff, rgb(159 208 255 / .15)); transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease-out) .2s; }
+.billing.in .billing__steps::before { transform: scaleX(1); }
+.billing__steps li { position: relative; display: grid; gap: 4px; opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(.25s + var(--i) * .12s); }
+.billing.in .billing__steps li { opacity: 1; transform: none; }
+.billing__n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--navy-1); background: #9fd0ff; box-shadow: 0 0 0 5px rgb(8 30 58 / .9); margin-bottom: 8px; }
+.billing__steps b { font-size: 15px; color: #fff; }
+.billing__steps small { font-size: 13px; line-height: 1.45; color: rgb(226 238 252 / .68); }
+@media (max-width: 860px) {
+  .billing__steps { grid-template-columns: 1fr; gap: 14px; }
+  .billing__steps::before { left: 14px; right: auto; top: 14px; bottom: 14px; width: 2px; height: auto; background: linear-gradient(180deg, #9fd0ff, rgb(159 208 255 / .15)); transform-origin: top; transform: scaleY(0); }
+  .billing.in .billing__steps::before { transform: scaleY(1); }
+  .billing__steps li { grid-template-columns: 30px 1fr; column-gap: 14px; }
+  .billing__n { grid-row: span 2; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .billing__steps li, .billing__steps::before { transition: none; opacity: 1; transform: none; } }

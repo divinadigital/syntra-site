@@ -4,7 +4,7 @@ require __DIR__ . '/config.php';
 require __DIR__ . '/includes/icons.php';
 
 $pageTitle = 'Syntra — Sistema de gestão para clínicas e hospitais';
-$pageDesc  = 'Sistema de gestão para clínicas e hospitais: agenda, recepção, laudos com ditado, faturamento TISS, financeiro e BI. Fale com um especialista pelo WhatsApp.';
+$pageDesc  = 'Sistema de gestão para clínicas e hospitais: agenda, recepção, laudos com ditado, faturamento TISS em 5 etapas, repasse médico, comunicação da equipe e BI. Fale com um especialista pelo WhatsApp.';
 
 // Perguntas frequentes (usadas na página e nos dados estruturados para buscadores)
 $faqs = [
@@ -12,8 +12,10 @@ $faqs = [
     ['Quanto tempo leva a implantação?', 'Depende do tamanho da operação. O assistente "Pronto para atender" mostra cada etapa e o que falta. Clínicas que já têm cadastros em planilha importam pacientes, procedimentos e profissionais em minutos, com prévia e opção de desfazer.'],
     ['Funciona com convênios?', 'Sim. O faturamento usa os padrões TISS e TUSS, lê XML de convênio e mantém os dados da clínica (CNES, registro ANS) num só lugar.'],
     ['Consigo migrar do meu sistema atual?', 'Sim. Exportando os dados em planilha (CSV), a importação valida linha a linha antes de gravar. Para bases maiores, nossa equipe ajuda na migração.'],
-    ['Como ficam a segurança e a LGPD?', 'Cada usuário tem um perfil de acesso, as ações sensíveis ficam na auditoria e a saúde do sistema é monitorada (backups, importação, arquivos). O recurso de texto automático pode rodar num modelo dentro da rede da clínica.'],
+    ['Como ficam a segurança e a LGPD?', 'Cada usuário tem um perfil de acesso, as ações sensíveis ficam na auditoria e a saúde do sistema é monitorada (backups, importação, arquivos). Anexos com código embutido são bloqueados no envio. O recurso de texto automático pode rodar num modelo dentro da rede da clínica.'],
     ['Atende redes com várias unidades?', 'Sim. As unidades ficam na mesma base, com perfis de acesso por unidade, painel consolidado para a diretoria e recebimento de exames e fotos de outros endereços.'],
+    ['Tem prescrição digital?', 'Sim. A prescrição da Memed abre numa janela ou num painel ao lado da consulta, sem o médico sair do atendimento.'],
+    ['Como funciona o suporte?', 'O suporte pode ver a tela exatamente como o seu usuário vê, em modo só leitura, sem gravar nada. Assim o problema é entendido na hora, sem pedir prints nem acesso remoto.'],
     ['Quanto custa?', 'O investimento depende dos módulos, do número de unidades e de profissionais. A proposta é montada depois do diagnóstico da operação, sem compromisso.'],
 ];
 
@@ -22,29 +24,32 @@ $modules = [
         'label' => 'Atendimento', 'icon' => 'stetho',
         'items' => [
             ['users',    'Pacientes',          'Cadastro com busca por nome, CPF ou CNS, convênio e histórico de exames.', 'CPF · CNS'],
-            ['calendar', 'Agenda',             'Escala por profissional e sala, confirmação e encaixes sem planilha paralela.', 'escala por sala'],
-            ['desk',     'Recepção',           'Chegada, check-in e fila do dia. O paciente aparece na sala na hora.', 'fila em tempo real'],
-            ['stetho',   'Consultório',        'Atendimento, prescrição e conduta, com o painel do médico ao lado.', 'painel do médico'],
-            ['scalpel',  'Centro cirúrgico',   'Mapa de salas, tempos do procedimento e materiais usados.', 'tempos do exame'],
+            ['calendar', 'Agenda',             'Consultas e exames separados por selo e cor. Ao marcar, procedimento e médico se filtram um ao outro.', 'consultas · exames'],
+            ['desk',     'Recepção',           'Chegada, senha e fila do dia. Trocar paciente ou médico da senha exige permissão e fica na auditoria.', 'fila em tempo real'],
+            ['stetho',   'Consultório',        'Atendimento e conduta com o painel do médico. A prescrição Memed abre ao lado da consulta.', 'Memed integrada'],
+            ['scalpel',  'Centro cirúrgico',   'Agenda por sala e por cirurgião, tempos do procedimento, saída para a RPA e materiais usados.', 'sala · cirurgião · RPA'],
             ['bed',      'Internação',         'Leitos, evolução e alta, ligados ao faturamento.', 'leitos'],
             ['leaf',     'Saúde integrativa',  'Fluxos próprios para terapias e acompanhamento contínuo.', 'sessões'],
             ['funnel',   'CRM / Funil',        'Do primeiro contato ao comparecimento: novo, em contato, agendado, compareceu, ganho.', 'funil de 5 etapas'],
-            ['file',     'Laudos',             'Editor com ditado, frases prontas, CID-10, anatomopatológico e laudo por voz na sala.', 'ditado · CID-10'],
+            ['file',     'Laudos',             'Editor com ditado, frases prontas, CID-10 e laudo falado. Fotos do equipamento chegam sem duplicar.', 'ditado · CID-10'],
         ],
     ],
     'financeiro' => [
         'label' => 'Financeiro', 'icon' => 'wallet',
         'items' => [
-            ['receipt', 'Faturamento',          'Guias e lotes para convênio com códigos TUSS e entrada de XML automatizada.', 'TISS · TUSS · XML'],
+            ['receipt', 'Faturamento',          'Cobrar, conferir, enviar, receber e tratar glosas. Uma fatura junta vários lotes, de mais de uma unidade.', 'TISS · TUSS · glosas'],
+            ['users',   'Repasse médico',       'Produção de cada profissional com dia de corte no mês e o médico cadastrado como fornecedor.', 'dia de corte'],
             ['wallet',  'Financeiro',           'Contas a pagar e a receber, caixa e conciliação do que foi realmente pago.', 'a receber'],
-            ['pill',    'Farmácia e estoque',   'Entrada, saída e consumo por procedimento, ligados ao custo por paciente.', 'custo por paciente'],
-            ['cart',    'Compras',              'Fornecedores, pedidos e entrada de estoque com reflexo nas contas a pagar.', 'fornecedores'],
+            ['pill',    'Farmácia e estoque',   'Pedido à farmácia em 4 passos, estoque da sala de exames e consumo por procedimento.', 'custo por paciente'],
+            ['cart',    'Compras',              'Compras por área. A mercadoria chega pela nota fiscal da SEFAZ e já entra no contas a pagar.', 'NF-e · SEFAZ'],
         ],
     ],
     'gestao' => [
         'label' => 'Gestão', 'icon' => 'chart',
         'items' => [
             ['chart',  'BI & Painéis',          '12 meses de atendimentos, faltas, receita, despesa e exames, com painel para TV.', 'painel de gestão (TV)'],
+            ['chat',   'Comunicação da equipe', 'Chat a dois ou em grupo, aviso de não lidas e tarefas com prazo e prioridade. WhatsApp com abertos, pendentes e fechados.', 'chat · tarefas'],
+            ['clock',  'Produtividade',         'Tempo de cada tarefa por pessoa e diário de uso, com relatórios no BI para ver onde a operação perde tempo.', 'tempo por tarefa'],
             ['users',  'Origem dos pacientes',  'Mapa por estado, novos x retornos, carteira ativa e quem está sem voltar.', 'reativação'],
             ['shield', 'Qualidade & Segurança', 'Pendências clínicas por médico: malignidade sem conduta, biópsia atrasada, resultado não avisado.', 'nada se perde'],
             ['cog',    'Saúde do sistema',      'Verificação automática de importação, PACS, arquivos e backups, com alerta quando algo para.', 'monitoramento'],
@@ -167,10 +172,10 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="results__grid">
       <?php foreach ([
-          ['receipt', 'Receita protegida',      'A guia TISS nasce do que foi feito no atendimento, com códigos TUSS. Menos digitação, menos glosa e retrabalho no fim do mês.'],
+          ['receipt', 'Receita protegida',      'A guia TISS nasce do que foi feito no atendimento e é acompanhada até o dinheiro entrar. Glosa tratada, não descoberta no mês seguinte.'],
           ['file',    'Laudos no prazo',        'Pendências por médico, alerta de atraso e travas de segurança clínica. Nada fica esquecido entre o exame e a liberação.'],
           ['chart',   'Decisão com dados',      'Produção por médico, faltas, receita e despesa em 12 meses, num painel que pode ir para a TV da diretoria.'],
-          ['building','Operação que escala',    'Várias unidades na mesma base, com perfis de acesso, auditoria e monitoramento automático do sistema.'],
+          ['building','Operação que escala',    'Várias unidades na mesma base, faturamento e repasse médico centralizados, perfis de acesso e auditoria.'],
       ] as $i => [$ic, $t, $d]): ?>
         <article class="result" data-reveal style="--i:<?= $i ?>">
           <span class="result__ic"><?= icon($ic, 22) ?></span>
@@ -178,6 +183,23 @@ require __DIR__ . '/includes/header.php';
           <p><?= $d ?></p>
         </article>
       <?php endforeach; ?>
+    </div>
+    <div class="billing" data-reveal>
+      <div class="billing__head">
+        <b>Faturamento ponta a ponta</b>
+        <span>Do atendimento ao dinheiro na conta, em cinco etapas acompanhadas.</span>
+      </div>
+      <ol class="billing__steps">
+        <?php foreach ([
+            ['Cobrar',   'fila "a faturar" com filtros'],
+            ['Conferir', 'guias revisadas antes de sair'],
+            ['Enviar',   'lotes e faturas por convênio'],
+            ['Receber',  'baixa do que foi pago'],
+            ['Glosas',   'recurso do que voltou'],
+        ] as $i => [$t, $d]): ?>
+          <li style="--i:<?= $i ?>"><span class="billing__n tnum"><?= $i + 1 ?></span><b><?= $t ?></b><small><?= $d ?></small></li>
+        <?php endforeach; ?>
+      </ol>
     </div>
     <p class="results__spec" data-reveal>Kits prontos por especialidade: <?= e(implode(' · ', $specialties)) ?>.</p>
   </div>
@@ -210,7 +232,7 @@ require __DIR__ . '/includes/header.php';
           <div class="unified__row"><?= icon('check', 18, 'ok') ?> Agenda com confirmação e fila da recepção <small>Agenda</small></div>
           <div class="unified__row"><?= icon('check', 18, 'ok') ?> Um cadastro por paciente (CPF/CNS) <small>Pacientes</small></div>
           <div class="unified__row"><?= icon('check', 18, 'ok') ?> Laudo com ditado, frases prontas e CID-10 <small>Laudos</small></div>
-          <div class="unified__row"><?= icon('check', 18, 'ok') ?> Guias TISS com códigos TUSS e XML automático <small>Faturamento</small></div>
+          <div class="unified__row"><?= icon('check', 18, 'ok') ?> Faturamento em 5 etapas, do lote à glosa <small>Faturamento</small></div>
           <div class="unified__row"><?= icon('check', 18, 'ok') ?> Pendências por médico, com alerta <small>Qualidade</small></div>
           <div class="unified__row"><?= icon('check', 18, 'ok') ?> BI de 12 meses em tempo real e painel para TV <small>BI</small></div>
         </div>
@@ -268,8 +290,9 @@ require __DIR__ . '/includes/header.php';
         <li data-reveal style="--i:1"><?= icon('chat', 22) ?><span><b>Ditado e laudo falado na sala.</b> Fale o exame, monte o laudo e passe para o próximo paciente.</span></li>
         <li data-reveal style="--i:2"><?= icon('file', 22) ?><span><b>Laudos padrão por procedimento,</b> frases prontas, CID-10 e anatomopatológico no mesmo editor.</span></li>
         <li data-reveal style="--i:3"><?= icon('alert', 22) ?><span><b>Travas de segurança clínica:</b> "alergia não perguntada", achado crítico para o solicitante e biópsia atrasada.</span></li>
+        <li data-reveal style="--i:4"><?= icon('users', 22) ?><span><b>"Só os meus laudos":</b> cada médico abre a própria fila, e as fotos chegam do equipamento com a pasta de origem, sem duplicar.</span></li>
       </ul>
-      <div class="cta-row" data-reveal style="--i:4">
+      <div class="cta-row" data-reveal style="--i:5">
         <a class="btn btn--primary magnetic" href="<?= cta('demo') ?>" data-cta="laudos"><?= icon('calendar', 18) ?> Agendar demonstração</a>
       </div>
     </div>
@@ -315,7 +338,7 @@ require __DIR__ . '/includes/header.php';
           ['desk',     'Recepção',    'Check-in com convênio; o paciente entra na fila da sala.'],
           ['stetho',   'Sala',        'O médico vê o próximo paciente e registra o exame e as fotos.'],
           ['file',     'Laudo',       'Ditado, modelo padrão e liberação com trava de segurança.'],
-          ['receipt',  'Faturamento', 'Guia TISS gerada a partir do que foi feito, sem nova digitação.'],
+          ['receipt',  'Faturamento', 'Guia TISS gerada do que foi feito, conferida, enviada e acompanhada até receber.'],
           ['chart',    'BI',          'Receita, faltas e produção por médico atualizadas na hora.'],
       ];
       foreach ($journey as $i => [$ic, $t, $d]): ?>
@@ -369,15 +392,15 @@ require __DIR__ . '/includes/header.php';
       <p class="lead" data-reveal>Padrões do setor para convênios e equipamentos, e controles pensados para dados de saúde.</p>
     </div>
     <div class="integr">
-      <?php foreach (['TISS', 'TUSS', 'XML de convênio', 'CID-10', 'CNES', 'ANS', 'PACS / DICOM', 'Pixeon', 'Fujinon', 'WhatsApp', 'Importação CSV', 'Painel de chamada'] as $i => $t): ?>
+      <?php foreach (['TISS', 'TUSS', 'XML de convênio', 'CID-10', 'CNES', 'ANS', 'PACS / DICOM', 'Pixeon', 'Fujinon', 'Memed', 'NF-e / SEFAZ', 'iKap', 'WhatsApp', 'Importação CSV', 'Painel de chamada'] as $i => $t): ?>
         <span class="chip" data-reveal style="--i:<?= $i % 6 ?>"><?= e($t) ?></span>
       <?php endforeach; ?>
     </div>
     <div class="sec-grid">
       <?php foreach ([
           ['lock',   'Acesso por perfil',      'Médico, recepção, enfermagem e gestão veem só o que precisam.'],
-          ['shield', 'Auditoria',              'Ações sensíveis e uso de IA ficam registrados, com data e responsável.'],
-          ['cog',    'Saúde do sistema',       'Importação, PACS, arquivos e backups conferidos de forma automática.'],
+          ['shield', 'Auditoria',              'Ações sensíveis, trocas na recepção e uso de IA ficam registrados, com data e responsável.'],
+          ['cog',    'Saúde do sistema',       'Importação, PACS e backups conferidos de forma automática; anexos com código são barrados.'],
           ['sparkle','IA dentro da sua rede',  'O texto automático pode rodar num modelo local, sem enviar dados para fora.'],
       ] as $i => [$ic, $t, $d]): ?>
         <div class="sec" data-reveal style="--i:<?= $i ?>"><?= icon($ic, 24) ?><h3><?= $t ?></h3><p><?= $d ?></p></div>
@@ -397,7 +420,7 @@ require __DIR__ . '/includes/header.php';
       <?php foreach ([
           ['stetho',   'Clínicas e consultórios',   'Agenda, prontuário, financeiro e CRM para crescer sem planilha.', 'clinica'],
           ['file',     'Centros de diagnóstico',    'Endoscopia, imagem e cardiologia com laudo por voz e PACS.', 'diagnostico'],
-          ['hospital', 'Hospitais',                 'Internação, centro cirúrgico, farmácia e faturamento de convênio.', 'hospital'],
+          ['hospital', 'Hospitais',                 'Internação, centro cirúrgico por sala e cirurgião, farmácia, faturamento e repasse médico.', 'hospital'],
           ['building', 'Redes e unidades remotas',  'Várias unidades num só painel, com fotos e exames chegando de outros endereços.', 'rede'],
       ] as $i => [$ic, $t, $d, $o]): ?>
         <a href="<?= cta('demo') ?>&perfil=<?= $o ?>" data-cta="perfil-<?= $o ?>" data-reveal style="--i:<?= $i ?>">
@@ -422,7 +445,7 @@ require __DIR__ . '/includes/header.php';
           ['Diagnóstico da operação', 'Uma conversa com a gestão para entender fluxos, especialidades, convênios e o que precisa melhorar.'],
           ['Demonstração no seu cenário', 'A plataforma apresentada com a rotina da sua clínica ou hospital, não com um roteiro genérico.'],
           ['Implantação acompanhada', 'Migração dos dados, kit da especialidade, configuração dos acessos e treinamento das equipes.'],
-          ['Acompanhamento contínuo', 'Suporte depois da virada e monitoramento automático de importações, PACS e backups.'],
+          ['Evolução contínua', 'Suporte que vê a tela do usuário sem alterar nada, e novas versões que nascem da rotina dos clientes.'],
       ] as $i => [$t, $d]): ?>
         <li class="process__step" data-reveal style="--i:<?= $i ?>">
           <span class="process__n tnum"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
