@@ -334,6 +334,8 @@
   const onNav = () => {
     const y = scrollY;
     nav.classList.toggle('is-scrolled', y > 40);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    nav.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
     nav.classList.toggle('is-hidden', y > 500 && y > lastY + 4 && !document.body.classList.contains('menu-open'));
     if (y < lastY - 4) nav.classList.remove('is-hidden');
     lastY = y;
@@ -356,7 +358,7 @@
       if (!a) { pill.style.opacity = 0; return; }
       // posição medida em relação à lista (os itens com submenu têm o próprio contexto de posição)
       const r = a.getBoundingClientRect(), base = navLinks.getBoundingClientRect();
-      pill.style.opacity = 1; pill.style.width = r.width + 'px'; pill.style.transform = `translateX(${r.left - base.left}px)`;
+      pill.style.opacity = 1; pill.style.width = r.width + 'px'; pill.style.transform = `translateX(${r.left - base.left - navLinks.clientLeft}px)`;
     };
     const owner = {};
     links.forEach(a => (a.dataset.spy || '').split(' ').filter(Boolean).forEach(id => { owner[id] = a; }));
